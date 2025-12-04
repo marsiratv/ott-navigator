@@ -1,0 +1,783 @@
+
+🎬 OTT Navigator Admin Panel
+A comprehensive IPTV/OTT management system with user management, playlist generation, Xtream Codes API support, and reseller functionality.
+
+Show Image
+Show Image
+Show Image
+Show Image
+
+✨ Features
+👥 User Management
+Create, edit, and delete users
+Bulk user operations (delete, extend expiry)
+User status tracking (active, expired, suspended)
+Multiple connection management
+User device tracking
+Session monitoring
+💼 Reseller System
+Reseller account creation
+Credit management
+Commission tracking
+Reseller user management
+📦 Package Management
+Create custom packages
+Duration and pricing control
+Connection limits per package
+Package analytics and distribution
+📺 Channel Management
+Add/remove channels
+Category organization
+EPG support
+Logo management
+Multi-language support
+🎵 Playlist Features
+M3U/M3U8 playlist generation
+Xtream Codes API compatibility
+Custom playlist creation
+User-specific playlists
+📊 Dashboard & Analytics
+Real-time statistics
+Revenue tracking
+User growth metrics
+Activity logs
+Session monitoring
+Expiry alerts
+🔒 Security Features
+JWT authentication
+Password hashing (bcrypt)
+Rate limiting
+Input validation
+CORS protection
+SQL injection prevention
+📁 Project Structure
+ott-navigator-panel/
+├── backend/
+│   ├── server.js                 # Main server file
+│   ├── package.json              # Dependencies
+│   ├── .env                      # Environment variables
+│   ├── database.sql              # Database schema
+│   ├── routes/
+│   │   ├── users.js
+│   │   ├── resellers.js
+│   │   ├── packages.js
+│   │   └── channels.js
+│   ├── middleware/
+│   │   ├── auth.js
+│   │   └── validation.js
+│   └── utils/
+│       ├── m3uGenerator.js
+│       └── emailService.js
+│
+├── frontend/
+│   ├── index.html                # Login page
+│   ├── dashboard.html            # Main dashboard
+│   ├── css/
+│   │   └── styles.css
+│   └── js/
+│       ├── app.js
+│       └── api.js
+│
+├── config/
+│   └── nginx.conf                # Nginx configuration
+│
+├── logs/                         # Application logs
+├── uploads/                      # File uploads
+├── backups/                      # Database backups
+│
+├── INSTALLATION.md               # Installation guide
+└── README.md                     # This file
+
+Quick Start
+Prerequisites
+
+Node.js >= 14.0.0
+MySQL >= 5.7
+npm >= 6.0.0
+
+Installation
+
+# Clone repository (if using git)
+git clone https://github.com/yourusername/ott-navigator-panel.git
+cd ott-navigator-panel/backend
+
+# Install dependencies
+npm install
+
+# Setup database
+mysql -u root -p < database.sql
+
+# Configure environment
+cp .env.example .env
+nano .env
+
+# Start server
+npm start
+
+For detailed installation instructions, see INSTALLATION.md
+
+Configuration
+Environment Variables
+
+# Server
+PORT=3000
+SERVER_URL=http://localhost:3000
+
+# Database
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=ott_navigator
+
+# Security
+JWT_SECRET=your_secret_key
+
+🎬 OTT Navigator Admin Panel
+A comprehensive IPTV/OTT management system with user management, playlist generation, Xtream Codes API support, and reseller functionality.
+Show Image
+Show Image
+Show Image
+Show Image
+
+✨ Features
+👥 User Management
+
+Create, edit, and delete users
+Bulk user operations (delete, extend expiry)
+User status tracking (active, expired, suspended)
+Multiple connection management
+User device tracking
+Session monitoring
+
+💼 Reseller System
+
+Reseller account creation
+Credit management
+Commission tracking
+Reseller user management
+
+📦 Package Management
+
+Create custom packages
+Duration and pricing control
+Connection limits per package
+Package analytics and distribution
+
+📺 Channel Management
+
+Add/remove channels
+Category organization
+EPG support
+Logo management
+Multi-language support
+
+🎵 Playlist Features
+
+M3U/M3U8 playlist generation
+Xtream Codes API compatibility
+Custom playlist creation
+User-specific playlists
+
+📊 Dashboard & Analytics
+
+Real-time statistics
+Revenue tracking
+User growth metrics
+Activity logs
+Session monitoring
+Expiry alerts
+
+🔒 Security Features
+
+JWT authentication
+Password hashing (bcrypt)
+Rate limiting
+Input validation
+CORS protection
+SQL injection prevention
+
+
+📁 Project Structure
+ott-navigator-panel/
+├── backend/
+│   ├── server.js                 # Main server file
+│   ├── package.json              # Dependencies
+│   ├── .env                      # Environment variables
+│   ├── database.sql              # Database schema
+│   ├── routes/
+│   │   ├── users.js
+│   │   ├── resellers.js
+│   │   ├── packages.js
+│   │   └── channels.js
+│   ├── middleware/
+│   │   ├── auth.js
+│   │   └── validation.js
+│   └── utils/
+│       ├── m3uGenerator.js
+│       └── emailService.js
+│
+├── frontend/
+│   ├── index.html                # Login page
+│   ├── dashboard.html            # Main dashboard
+│   ├── css/
+│   │   └── styles.css
+│   └── js/
+│       ├── app.js
+│       └── api.js
+│
+├── config/
+│   └── nginx.conf                # Nginx configuration
+│
+├── logs/                         # Application logs
+├── uploads/                      # File uploads
+├── backups/                      # Database backups
+│
+├── INSTALLATION.md               # Installation guide
+└── README.md                     # This file
+
+🚀 Quick Start
+Prerequisites
+
+Node.js >= 14.0.0
+MySQL >= 5.7
+npm >= 6.0.0
+
+Installation
+
+bash# Clone repository (if using git)
+git clone https://github.com/yourusername/ott-navigator-panel.git
+cd ott-navigator-panel/backend
+
+# Install dependencies
+npm install
+
+# Setup database
+mysql -u root -p < database.sql
+
+# Configure environment
+cp .env.example .env
+nano .env
+
+# Start server
+npm start
+
+For detailed installation instructions, see INSTALLATION.md
+
+🔧 Configuration
+Environment Variables
+env# Server
+PORT=3000
+SERVER_URL=http://localhost:3000
+
+# Database
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=ott_navigator
+
+# Security
+JWT_SECRET=your_secret_key
+Database Configuration
+The system uses MySQL with the following main tables:
+
+admins - Administrator accounts
+users - End users
+resellers - Reseller accounts
+packages - Subscription packages
+channels - TV channels
+playlists - M3U playlists
+activity_logs - System activity logs
+user_sessions - Active user sessions
+
+
+🎬 OTT Navigator Admin Panel
+A comprehensive IPTV/OTT management system with user management, playlist generation, Xtream Codes API support, and reseller functionality.
+
+Show Image
+Show Image
+Show Image
+Show Image
+
+✨ Features
+👥 User Management
+Create, edit, and delete users
+Bulk user operations (delete, extend expiry)
+User status tracking (active, expired, suspended)
+Multiple connection management
+User device tracking
+Session monitoring
+💼 Reseller System
+Reseller account creation
+Credit management
+Commission tracking
+Reseller user management
+📦 Package Management
+Create custom packages
+Duration and pricing control
+Connection limits per package
+Package analytics and distribution
+📺 Channel Management
+Add/remove channels
+Category organization
+EPG support
+Logo management
+Multi-language support
+🎵 Playlist Features
+M3U/M3U8 playlist generation
+Xtream Codes API compatibility
+Custom playlist creation
+User-specific playlists
+📊 Dashboard & Analytics
+Real-time statistics
+Revenue tracking
+User growth metrics
+Activity logs
+Session monitoring
+Expiry alerts
+🔒 Security Features
+JWT authentication
+Password hashing (bcrypt)
+Rate limiting
+Input validation
+CORS protection
+SQL injection prevention
+📁 Project Structure
+ott-navigator-panel/
+├── backend/
+│   ├── server.js                 # Main server file
+│   ├── package.json              # Dependencies
+│   ├── .env                      # Environment variables
+│   ├── database.sql              # Database schema
+│   ├── routes/
+│   │   ├── users.js
+│   │   ├── resellers.js
+│   │   ├── packages.js
+│   │   └── channels.js
+│   ├── middleware/
+│   │   ├── auth.js
+│   │   └── validation.js
+│   └── utils/
+│       ├── m3uGenerator.js
+│       └── emailService.js
+│
+├── frontend/
+│   ├── index.html                # Login page
+│   ├── dashboard.html            # Main dashboard
+│   ├── css/
+│   │   └── styles.css
+│   └── js/
+│       ├── app.js
+│       └── api.js
+│
+├── config/
+│   └── nginx.conf                # Nginx configuration
+│
+├── logs/                         # Application logs
+├── uploads/                      # File uploads
+├── backups/                      # Database backups
+│
+├── INSTALLATION.md               # Installation guide
+└── README.md                     # This file
+🚀 Quick Start
+Prerequisites
+Node.js >= 14.0.0
+MySQL >= 5.7
+npm >= 6.0.0
+Installation
+bash
+# Clone repository (if using git)
+git clone https://github.com/yourusername/ott-navigator-panel.git
+cd ott-navigator-panel/backend
+
+# Install dependencies
+npm install
+
+# Setup database
+mysql -u root -p < database.sql
+
+# Configure environment
+cp .env.example .env
+nano .env
+
+# Start server
+npm start
+For detailed installation instructions, see INSTALLATION.md
+
+🔧 Configuration
+Environment Variables
+env
+# Server
+PORT=3000
+SERVER_URL=http://localhost:3000
+
+# Database
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=ott_navigator
+
+# Security
+JWT_SECRET=your_secret_key
+Database Configuration
+The system uses MySQL with the following main tables:
+
+admins - Administrator accounts
+users - End users
+resellers - Reseller accounts
+packages - Subscription packages
+channels - TV channels
+playlists - M3U playlists
+activity_logs - System activity logs
+user_sessions - Active user sessions
+
+📡 API Endpoints
+Authentication
+
+POST   /api/auth/login       # Admin login
+POST   /api/auth/logout      # Logout
+
+User Management
+
+GET    /api/users            # Get all users
+POST   /api/users            # Create user
+GET    /api/users/:id        # Get single user
+PUT    /api/users/:id        # Update user
+DELETE /api/users/:id        # Delete user
+POST   /api/users/bulk-delete      # Bulk delete
+POST   /api/users/bulk-extend      # Bulk extend expiry
+
+Reseller Management
+
+GET    /api/resellers        # Get all resellers
+POST   /api/resellers        # Create reseller
+DELETE /api/resellers/:id    # Delete reseller
+Package Management
+GET    /api/packages         # Get all packages
+POST   /api/packages         # Create package
+DELETE /api/packages/:id     # Delete package
+
+Channel Management
+
+GET    /api/channels         # Get all channels
+POST   /api/channels         # Create channel
+DELETE /api/channels/:id     # Delete channel
+Playlist & Streaming
+GET    /api/playlist/:username              # Generate M3U
+GET    /player_api.php?username=X&password=Y  # Xtream Codes API
+
+Dashboard
+
+GET    /api/stats/dashboard  # Get dashboard statistics
+GET    /api/logs             # Get activity logs
+GET    /api/sessions         # Get active sessions
+
+🎯 Usage Examples
+Create a User (API)
+
+javascript
+const response = await fetch('http://localhost:3000/api/users', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer YOUR_JWT_TOKEN'
+    },
+    body: JSON.stringify({
+        username: 'john_doe',
+        email: 'john@example.com',
+        password: 'securepassword',
+        package: 'Basic Monthly',
+        status: 'active',
+        expiry_date: '2024-12-31',
+        max_connections: 2,
+        revenue: 25.00
+    })
+});
+
+Generate M3U Playlist
+
+# Direct URL access
+http://your-domain.com/api/playlist/john_doe?auth=encoded_credentials
+
+# This will download a .m3u file with all available channels
+
+Xtream Codes API
+bash# Get user info
+http://your-domain.com/player_api.php?username=john_doe&password=password123
+
+# Get live categories
+http://your-domain.com/player_api.php?username=john_doe&password=password123&action=get_live_categories
+
+# Get live streams
+http://your-domain.com/player_api.php?username=john_doe&password=password123&action=get_live_streams
+
+🎬 OTT Navigator Admin Panel
+A comprehensive IPTV/OTT management system with user management, playlist generation, Xtream Codes API support, and reseller functionality.
+Show Image
+Show Image
+Show Image
+Show Image
+
+✨ Features
+👥 User Management
+
+Create, edit, and delete users
+Bulk user operations (delete, extend expiry)
+User status tracking (active, expired, suspended)
+Multiple connection management
+User device tracking
+Session monitoring
+
+💼 Reseller System
+
+Reseller account creation
+Credit management
+Commission tracking
+Reseller user management
+
+📦 Package Management
+
+Create custom packages
+Duration and pricing control
+Connection limits per package
+Package analytics and distribution
+
+📺 Channel Management
+
+Add/remove channels
+Category organization
+EPG support
+Logo management
+Multi-language support
+
+🎵 Playlist Features
+
+M3U/M3U8 playlist generation
+Xtream Codes API compatibility
+Custom playlist creation
+User-specific playlists
+
+📊 Dashboard & Analytics
+
+Real-time statistics
+Revenue tracking
+User growth metrics
+Activity logs
+Session monitoring
+Expiry alerts
+
+🔒 Security Features
+
+JWT authentication
+Password hashing (bcrypt)
+Rate limiting
+Input validation
+CORS protection
+SQL injection prevention
+
+
+📁 Project Structure
+ott-navigator-panel/
+├── backend/
+│   ├── server.js                 # Main server file
+│   ├── package.json              # Dependencies
+│   ├── .env                      # Environment variables
+│   ├── database.sql              # Database schema
+│   ├── routes/
+│   │   ├── users.js
+│   │   ├── resellers.js
+│   │   ├── packages.js
+│   │   └── channels.js
+│   ├── middleware/
+│   │   ├── auth.js
+│   │   └── validation.js
+│   └── utils/
+│       ├── m3uGenerator.js
+│       └── emailService.js
+│
+├── frontend/
+│   ├── index.html                # Login page
+│   ├── dashboard.html            # Main dashboard
+│   ├── css/
+│   │   └── styles.css
+│   └── js/
+│       ├── app.js
+│       └── api.js
+│
+├── config/
+│   └── nginx.conf                # Nginx configuration
+│
+├── logs/                         # Application logs
+├── uploads/                      # File uploads
+├── backups/                      # Database backups
+│
+├── INSTALLATION.md               # Installation guide
+└── README.md                     # This file
+
+🚀 Quick Start
+Prerequisites
+
+Node.js >= 14.0.0
+MySQL >= 5.7
+npm >= 6.0.0
+
+Installation
+bash# Clone repository (if using git)
+git clone https://github.com/yourusername/ott-navigator-panel.git
+cd ott-navigator-panel/backend
+
+# Install dependencies
+npm install
+
+# Setup database
+mysql -u root -p < database.sql
+
+# Configure environment
+cp .env.example .env
+nano .env
+
+# Start server
+npm start
+For detailed installation instructions, see INSTALLATION.md
+
+🔧 Configuration
+Environment Variables
+env# Server
+PORT=3000
+SERVER_URL=http://localhost:3000
+
+# Database
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=ott_navigator
+
+# Security
+JWT_SECRET=your_secret_key
+Database Configuration
+The system uses MySQL with the following main tables:
+
+admins - Administrator accounts
+users - End users
+resellers - Reseller accounts
+packages - Subscription packages
+channels - TV channels
+playlists - M3U playlists
+activity_logs - System activity logs
+user_sessions - Active user sessions
+
+
+📡 API Endpoints
+Authentication
+POST   /api/auth/login       # Admin login
+POST   /api/auth/logout      # Logout
+User Management
+GET    /api/users            # Get all users
+POST   /api/users            # Create user
+GET    /api/users/:id        # Get single user
+PUT    /api/users/:id        # Update user
+DELETE /api/users/:id        # Delete user
+POST   /api/users/bulk-delete      # Bulk delete
+POST   /api/users/bulk-extend      # Bulk extend expiry
+Reseller Management
+GET    /api/resellers        # Get all resellers
+POST   /api/resellers        # Create reseller
+DELETE /api/resellers/:id    # Delete reseller
+Package Management
+GET    /api/packages         # Get all packages
+POST   /api/packages         # Create package
+DELETE /api/packages/:id     # Delete package
+Channel Management
+GET    /api/channels         # Get all channels
+POST   /api/channels         # Create channel
+DELETE /api/channels/:id     # Delete channel
+Playlist & Streaming
+GET    /api/playlist/:username              # Generate M3U
+GET    /player_api.php?username=X&password=Y  # Xtream Codes API
+Dashboard
+GET    /api/stats/dashboard  # Get dashboard statistics
+GET    /api/logs             # Get activity logs
+GET    /api/sessions         # Get active sessions
+
+🎯 Usage Examples
+Create a User (API)
+javascriptconst response = await fetch('http://localhost:3000/api/users', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer YOUR_JWT_TOKEN'
+    },
+    body: JSON.stringify({
+        username: 'john_doe',
+        email: 'john@example.com',
+        password: 'securepassword',
+        package: 'Basic Monthly',
+        status: 'active',
+        expiry_date: '2024-12-31',
+        max_connections: 2,
+        revenue: 25.00
+    })
+});
+Generate M3U Playlist
+bash# Direct URL access
+http://your-domain.com/api/playlist/john_doe?auth=encoded_credentials
+
+# This will download a .m3u file with all available channels
+
+Xtream Codes API
+
+bash# Get user info
+http://your-domain.com/player_api.php?username=john_doe&password=password123
+
+# Get live categories
+http://your-domain.com/player_api.php?username=john_doe&password=password123&action=get_live_categories
+
+# Get live streams
+http://your-domain.com/player_api.php?username=john_doe&password=password123&action=get_live_streams
+
+🎨 Frontend Integration
+
+Login Example
+javascript// Login to admin panel
+async function login(username, password) {
+    const response = await fetch('http://localhost:3000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+    });
+    
+    const data = await response.json();
+    
+    if (data.token) {
+        localStorage.setItem('authToken', data.token);
+        return true;
+    }
+    return false;
+}
+
+Fetch Users with Authentication
+
+javascriptasync function getUsers() {
+    const token = localStorage.getItem('authToken');
+    
+    const response = await fetch('http://localhost:3000/api/users', {
+        headers: {
+            'Authorization': `Bearer ${token}`
+        }
+    });
+    
+    return await response.json();
+}
+
+Ambil Pengguna dengan Pengesahan
+
+javascriptasync function getUsers() {
+    const token = localStorage.getItem('authToken');
+    
+    const response = await fetch('http://localhost:3000/api/users', {
+        headers: {
+            'Authorization': `Bearer ${token}`
+        }
+    });
+    
+    return await response.json();
+}
